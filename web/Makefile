@@ -8,7 +8,7 @@ CXX := $(CROSS_COMPILE)g++
 HOST_CXX ?= c++
 # The installed camera filesystem need not provide a matching C++ runtime.
 CXX_RUNTIME_FLAGS := -static-libstdc++ -static-libgcc
-MT11_VERSION ?= $(shell cat $(CURDIR)/../VERSION 2>/dev/null)
+MT11_VERSION ?= $(shell sed -n '/^[^#]/{p;q;}' $(CURDIR)/../VERSION 2>/dev/null)
 MT11_GIT_HASH ?= $(shell git rev-parse HEAD 2>/dev/null | cut -c1-6)
 export MT11_VERSION MT11_GIT_HASH
 VERSION_HEADER := build/version.h

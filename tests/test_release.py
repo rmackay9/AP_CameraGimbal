@@ -80,7 +80,7 @@ if Path('fail').exists():
         self.git('tag', 'v9.0.0')
         check('')
         for version in ('v1.0.3-dev', 'v1.1.0'):
-            (self.repo / 'VERSION').write_text(version + '\n')
+            (self.repo / 'VERSION').write_text('# comment\n' + version + '\n')
             check(version)
 
     def test_make_default_release_targets(self):

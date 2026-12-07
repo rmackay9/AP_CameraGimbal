@@ -30,7 +30,7 @@ MT11_KERNEL ?= packaging/mt11/base/kernel
 MT11_ROOTFS ?= packaging/mt11/base/rootfs
 MT11_UPDATE_CONFIG ?= packaging/mt11/base/config.json
 # The version is in the VERSION file (vX.y.z, or vX.y.z-dev for a development build): edit it when releasing.
-MT11_VERSION ?= $(shell cat VERSION 2>/dev/null)
+MT11_VERSION ?= $(shell sed -n '/^[^#]/{p;q;}' VERSION 2>/dev/null)
 MT11_GIT_HASH ?= $(shell git rev-parse HEAD 2>/dev/null | cut -c1-6)
 export MT11_VERSION MT11_GIT_HASH
 SITL_VIDEO_PYTHON ?= $(if $(wildcard $(CURDIR)/build/terrain-venv/bin/python),$(CURDIR)/build/terrain-venv/bin/python,python3)

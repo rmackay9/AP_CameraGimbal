@@ -1,1 +1,3 @@
+# Firmware version: vX.y.z-dev for development builds, vX.y.z for a release.
+# The first line that does not start with # is the version.
 v1.0.3-dev
