@@ -223,7 +223,7 @@ reverse-engineering notes.
 
 ## MT11 firmware packages
 
-Create a version tag of the form `vX.y` or `vX.y.z`, then run:
+The version is in the `VERSION` file: `vX.y.z-dev` for development builds. To release, set it to `vX.y.z` and tag that commit, then run:
 
 ```sh
 make mt11

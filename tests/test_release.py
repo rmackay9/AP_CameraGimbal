@@ -57,7 +57,7 @@ if Path('fail').exists():
             self.assertEqual(info['package'], firmware)
             self.assertIn('v1.0.1', (folder / 'README.md').read_text())
 
-    def test_make_selects_highest_reachable_version(self):
+    def test_make_reads_version_file(self):
         for name in ('Makefile', 'web/Makefile', 'include/apcam/targets.mk',
                      'tools/build.mk'):
             destination = self.repo / name
@@ -76,17 +76,12 @@ if Path('fail').exists():
                         cwd=directory, env=env, text=True)
                     self.assertEqual(result.strip(), expected)
 
-        self.git('tag', 'post-refactor')
-        self.git('tag', 'v9.0.0-rc1')
+        # Git tags no longer matter: the version is the VERSION file's.
+        self.git('tag', 'v9.0.0')
         check('')
-        for version in ('v1.0', 'v1.0.1', 'v1.0.2', 'v1.0.10', 'v1.1'):
-            self.git('tag', version)
+        for version in ('v1.0.3-dev', 'v1.1.0'):
+            (self.repo / 'VERSION').write_text(version + '\n')
             check(version)
-        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.com',
-                 'commit', '--allow-empty', '-m', 'Unreachable version')
-        self.git('tag', 'v99.0.0')
-        self.git('checkout', '--detach', self.revision)
-        check('v1.1')
 
     def test_make_default_release_targets(self):
         for name in ('Makefile', 'tools/build.mk'):
@@ -147,7 +142,7 @@ if Path('fail').exists():
         self.assertEqual(release.target_name('zt30'), 'ZT30')
         with self.assertRaises(argparse.ArgumentTypeError):
             release.target_name('unknown')
-        for version in ('post-refactor', 'v1', 'v1.0.', 'v1.0.1.2', 'v1.0.1-rc1', '1.0.1'):
+        for version in ('post-refactor', 'v1', 'v1.0.', 'v1.0.1.2', 'v1.0.1-rc1', '1.0.1', 'v1.0.3-dev'):
             with self.subTest(version=version), self.assertRaises(ValueError):
                 release.build_release(self.repo, self.output, version, ['A8'], str(self.make))
         self.assertFalse(self.output.exists())

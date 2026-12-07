@@ -28,7 +28,8 @@ class BuildVersionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             for version, expected in [('v1.0.1', (1, 0, 1)), ('v2.7.19', (2, 7, 19)),
                                       ('v1.0', (1, 0, 0)), ('3.4.5', (3, 4, 5)),
-                                      ('v255.254.253', (255, 254, 253))]:
+                                      ('v255.254.253', (255, 254, 253)),
+                                      ('v1.0.3-dev', (1, 0, 3))]:
                 with self.subTest(version=version):
                     self.assertEqual(self.generate(directory, version)[1], expected)
 

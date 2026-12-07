@@ -21,7 +21,7 @@ if dirty:
 # SIYI/UniGCS camera versions carry three numeric bytes, not a string.
 # Unknown or unrepresentable versions must not wrap or impersonate stock FW.
 numeric = (0, 0, 0)
-match = re.fullmatch(r'v?([0-9]+)\.([0-9]+)(?:\.([0-9]+))?', version)
+match = re.fullmatch(r'v?([0-9]+)\.([0-9]+)(?:\.([0-9]+))?(?:-dev)?', version)
 if match:
     parts = tuple(int(part or 0) for part in match.groups())
     if all(part <= 255 for part in parts):

@@ -1236,10 +1236,10 @@ make mt11
 ```
 
 The default output is
-`build/MT11_FW_ArduPilot_<version>_abcdef.bin`: `<version>` is the highest
-`vX.y` or `vX.y.z` version tag reachable from `HEAD`, and `abcdef` is the first
-six characters of the current commit hash. For example, latest reachable tag `v1.0` with
-`HEAD` at `49f5727...` produces `build/MT11_FW_ArduPilot_v1.0_49f572.bin`.
+`build/MT11_FW_ArduPilot_<version>_abcdef.bin`: `<version>` is the contents of the
+`VERSION` file (for example `v1.0.3-dev`), and `abcdef` is the first six characters
+of the current commit hash. For example, `VERSION` of `v1.0` with `HEAD` at
+`49f5727...` produces `build/MT11_FW_ArduPilot_v1.0_49f572.bin`.
 The builder validates the reviewed kernel and rootfs inputs included under
 `packaging/mt11/base`, builds both static applications, and creates an `/app` overlay containing:
 
