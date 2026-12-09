@@ -114,6 +114,10 @@ test('URL parameters accept http(s) only and name files from the path', () => {
   assert.throws(() => parseRemoteUrl('javascript:alert(1)'), /http and https/);
   assert.throws(() => parseRemoteUrl('http://'), /Invalid URL/);
   assert.throws(() => parseRemoteUrl('http://a.b/x.mkv', 'https://c.d/video/'), /mixed content/);
+  assert.throws(() => parseRemoteUrl('http://192.168.1.5/x.mkv', 'https://c.d/video/'), /mixed content/);
+  // loopback hosts are secure origins to the browser, so an https page may fetch from them
+  for (const host of ['localhost:8000', '127.0.0.1:8000', '[::1]:8000', 'files.localhost'])
+    assert.equal(parseRemoteUrl(`http://${host}/x.ts`, 'https://c.d/video/').href, `http://${host}/x.ts`);
   assert.equal(remoteName(new URL('https://a.b/d/my%20flight.ts?x=1')), 'my flight.ts');
   assert.equal(remoteName(new URL('https://a.b/')), 'a.b');
 });

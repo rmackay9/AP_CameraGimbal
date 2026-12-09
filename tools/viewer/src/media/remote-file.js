@@ -7,6 +7,11 @@ const LOCK_PREFIX = 'apcg-url-download:';
 const UNLOCKED_MAX_AGE_MS = 24 * 3600 * 1000;
 export const MEMORY_LIMIT = 1e9;
 
+// Browsers treat loopback hosts as secure origins, so an https page may fetch from them over http
+// (a local file server during development) without a mixed-content block.
+const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+const isLoopback = (url) => LOOPBACK_HOSTS.includes(url.hostname) || url.hostname.endsWith('.localhost');
+
 export function parseRemoteUrl(text, base) {
   let url;
   try {
@@ -16,7 +21,7 @@ export function parseRemoteUrl(text, base) {
   }
   if (!['http:', 'https:'].includes(url.protocol))
     throw new Error(`Only http and https URLs can be opened: ${text}`);
-  if (url.protocol === 'http:' && new URL(base || url).protocol === 'https:')
+  if (url.protocol === 'http:' && !isLoopback(url) && new URL(base || url).protocol === 'https:')
     throw new Error(`An https page cannot download from http (mixed content); use https: ${text}`);
   return url;
 }

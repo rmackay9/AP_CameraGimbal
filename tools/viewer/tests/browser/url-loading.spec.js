@@ -47,7 +47,7 @@ test.afterAll(async () => {
   await new Promise((resolve) => server.close(resolve));
 });
 
-// The shipped CSP connect-src does not list this test origin; the CSP report is checked last.
+// The shipped CSP connect-src lists loopback hosts only for http, so the test server's origin needs the bypass.
 test.use({ bypassCSP: true });
 
 const downloads = (page) =>
@@ -253,7 +253,8 @@ test('a failed handover reports the error and keeps the previous copy owned', as
 test.describe('with the shipped CSP', () => {
   test.use({ bypassCSP: false });
   test('a connect-src block is reported as such', async ({ page }) => {
-    await open(page, { url: `${origin}/cors/thermal.mkv` });
+    // loopback is allowed by the shipped CSP (a local file server); any other origin is not
+    await open(page, { url: 'https://files.example.invalid/thermal.mkv' });
     await expect(page.locator('#error-text')).toContainText(
       'Content-Security-Policy (connect-src)',
     );

@@ -53,7 +53,9 @@ if that is unavailable), shows progress and can be cancelled. Copies no open
 page is using are deleted when the next download starts. The server must send
 `Access-Control-Allow-Origin`, and the page's Content-Security-Policy
 `connect-src` (in `index.html`) must allow the file's origin. An https page
-cannot download from http.
+cannot download from http, except from a loopback host (`localhost`,
+`127.0.0.1`, `[::1]`), which browsers treat as secure and the CSP allows, so a
+local file server can be opened from the public viewer.
 
 ## Live streams
 
